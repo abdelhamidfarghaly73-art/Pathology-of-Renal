@@ -1,0 +1,528 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>كويز الباثولوجي العملي | Pathology Practical Quiz</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@300;400;500;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="container">
+        <!-- رأس الصفحة -->
+        <header>
+            <h1><i class="fas fa-microscope"></i> كويز الباثولوجي العملي</h1>
+            <p class="subtitle">Pathology Practical Quiz - Interactive Learning Tool</p>
+            <div class="progress-container">
+                <div class="progress-bar" id="progressBar"></div>
+                <div class="progress-text" id="progressText">1 / 17</div>
+            </div>
+        </header>
+
+        <!-- منطقة عرض الصورة والكويز -->
+        <main>
+            <div class="quiz-area">
+                <!-- عرض الصورة -->
+                <div class="image-section">
+                    <div class="image-container">
+                        <img id="slideImage" src="images/slide1.jpg" alt="Pathology Slide">
+                        <div class="slide-counter">الشريحة: <span id="currentSlide">1</span> / <span id="totalSlides">17</span></div>
+                    </div>
+                    
+                    <!-- زر التكبير -->
+                    <button id="zoomBtn" class="icon-btn" title="تكبير الصورة">
+                        <i class="fas fa-search-plus"></i>
+                    </button>
+                </div>
+
+                <!-- منطقة الأسئلة والإجابات -->
+                <div class="questions-section">
+                    <!-- سؤال التشخيص -->
+                    <div class="question-card">
+                        <h3><i class="fas fa-stethoscope"></i> السؤال 1: التشخيص (Diagnose)</h3>
+                        <div class="answer-area">
+                            <button class="show-answer-btn" data-type="diagnosis">
+                                <i class="fas fa-eye"></i> عرض الإجابة
+                            </button>
+                            <div class="answer-content" id="diagnosisAnswer"></div>
+                        </div>
+                    </div>
+
+                    <!-- سؤال الأسهم -->
+                    <div class="question-card">
+                        <h3><i class="fas fa-arrows-alt"></i> السؤال 2: الأسهم (Arrows)</h3>
+                        <div class="answer-area">
+                            <button class="show-answer-btn" data-type="arrows">
+                                <i class="fas fa-eye"></i> عرض الإجابات
+                            </button>
+                            <div class="answer-content" id="arrowsAnswer"></div>
+                        </div>
+                    </div>
+
+                    <!-- ملاحظات إضافية -->
+                    <div class="notes-card">
+                        <h4><i class="fas fa-lightbulb"></i> ملاحظات هامة</h4>
+                        <div id="additionalNotes"></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- أزرار التنقل -->
+            <div class="navigation">
+                <button id="prevBtn" class="nav-btn">
+                    <i class="fas fa-arrow-right"></i> السابقة
+                </button>
+                <button id="nextBtn" class="nav-btn">
+                    التالية <i class="fas fa-arrow-left"></i>
+                </button>
+                <button id="randomBtn" class="nav-btn secondary">
+                    <i class="fas fa-random"></i> عشوائي
+                </button>
+                <button id="resetBtn" class="nav-btn secondary">
+                    <i class="fas fa-redo"></i> إعادة تشغيل
+                </button>
+            </div>
+
+            <!-- قائمة المحتويات -->
+            <div class="contents-section">
+                <h3><i class="fas fa-list"></i> قائمة المحتويات</h3>
+                <div class="contents-grid" id="contentsList">
+                    <!-- سيتم تعبئتها بالجافاسكريبت -->
+                </div>
+            </div>
+        </main>
+
+        <!-- تذييل الصفحة -->
+        <footer>
+            <p>Pathology Practical Quiz &copy; 2023 | مصمم للاستخدام التعليمي</p>
+            <p class="disclaimer">جميع الصور والمواد مأخوذة من ملف PDF تعليمي للباثولوجي</p>
+        </footer>
+    </div>
+
+    <!-- نافذة التكبير -->
+    <div id="zoomModal" class="modal">
+        <div class="modal-content">
+            <span class="close-modal">&times;</span>
+            <img id="zoomedImage" src="" alt="Zoomed Pathology Slide">
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
+
+/* إعدادات عامة */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Tajawal', sans-serif;
+    background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+    color: #333;
+    line-height: 1.6;
+    min-height: 100vh;
+    padding: 20px;
+    direction: rtl;
+}
+
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    background-color: white;
+    border-radius: 15px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+    overflow: hidden;
+    padding: 20px;
+}
+
+/* رأس الصفحة */
+header {
+    text-align: center;
+    padding: 20px 0;
+    border-bottom: 2px solid #eaeaea;
+    margin-bottom: 30px;
+    background: linear-gradient(to right, #2c3e50, #4a6491);
+    color: white;
+    border-radius: 10px;
+    padding: 25px;
+}
+
+header h1 {
+    font-size: 2.2rem;
+    margin-bottom: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 15px;
+}
+
+.subtitle {
+    font-size: 1.1rem;
+    opacity: 0.9;
+    margin-bottom: 20px;
+}
+
+.progress-container {
+    background-color: rgba(255, 255, 255, 0.2);
+    border-radius: 10px;
+    height: 20px;
+    margin-top: 20px;
+    overflow: hidden;
+    position: relative;
+}
+
+.progress-bar {
+    height: 100%;
+    background: linear-gradient(to right, #3498db, #2ecc71);
+    width: 6%;
+    transition: width 0.5s ease;
+}
+
+.progress-text {
+    position: absolute;
+    top: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    color: white;
+    font-weight: bold;
+    line-height: 20px;
+}
+
+/* منطقة الكويز */
+.quiz-area {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 30px;
+    margin-bottom: 30px;
+}
+
+.image-section {
+    flex: 1;
+    min-width: 300px;
+    position: relative;
+}
+
+.image-container {
+    border: 3px solid #2c3e50;
+    border-radius: 10px;
+    overflow: hidden;
+    background-color: #000;
+    position: relative;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+}
+
+#slideImage {
+    width: 100%;
+    height: auto;
+    display: block;
+    transition: transform 0.3s ease;
+}
+
+.slide-counter {
+    position: absolute;
+    top: 10px;
+    left: 10px;
+    background-color: rgba(0, 0, 0, 0.7);
+    color: white;
+    padding: 5px 15px;
+    border-radius: 20px;
+    font-size: 0.9rem;
+}
+
+.icon-btn {
+    position: absolute;
+    bottom: 15px;
+    left: 15px;
+    background-color: #3498db;
+    color: white;
+    border: none;
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    font-size: 1.2rem;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.3s ease;
+    box-shadow: 0 3px 10px rgba(52, 152, 219, 0.4);
+}
+
+.icon-btn:hover {
+    background-color: #2980b9;
+    transform: scale(1.1);
+}
+
+.questions-section {
+    flex: 1;
+    min-width: 300px;
+}
+
+.question-card {
+    background-color: #f8f9fa;
+    border-radius: 10px;
+    padding: 20px;
+    margin-bottom: 20px;
+    border-right: 5px solid #3498db;
+    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.08);
+}
+
+.question-card h3 {
+    color: #2c3e50;
+    margin-bottom: 15px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 1.2rem;
+}
+
+.answer-area {
+    margin-top: 15px;
+}
+
+.show-answer-btn {
+    background-color: #2ecc71;
+    color: white;
+    border: none;
+    padding: 10px 20px;
+    border-radius: 5px;
+    cursor: pointer;
+    font-family: 'Tajawal', sans-serif;
+    font-size: 1rem;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    transition: all 0.3s ease;
+}
+
+.show-answer-btn:hover {
+    background-color: #27ae60;
+    transform: translateY(-2px);
+}
+
+.answer-content {
+    margin-top: 15px;
+    padding: 15px;
+    background-color: white;
+    border-radius: 5px;
+    border: 1px solid #eaeaea;
+    display: none;
+    animation: fadeIn 0.5s ease;
+}
+
+.answer-content.show {
+    display: block;
+}
+
+.notes-card {
+    background-color: #fff8e1;
+    border-radius: 10px;
+    padding: 20px;
+    border-right: 5px solid #f39c12;
+}
+
+.notes-card h4 {
+    color: #d35400;
+    margin-bottom: 10px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+/* التنقل */
+.navigation {
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+    margin: 30px 0;
+    flex-wrap: wrap;
+}
+
+.nav-btn {
+    padding: 12px 25px;
+    border: none;
+    border-radius: 5px;
+    font-family: 'Tajawal', sans-serif;
+    font-size: 1rem;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    transition: all 0.3s ease;
+}
+
+.nav-btn:not(.secondary) {
+    background-color: #3498db;
+    color: white;
+    min-width: 120px;
+    justify-content: center;
+}
+
+.nav-btn:not(.secondary):hover {
+    background-color: #2980b9;
+    transform: translateY(-3px);
+    box-shadow: 0 5px 15px rgba(52, 152, 219, 0.4);
+}
+
+.nav-btn.secondary {
+    background-color: #7f8c8d;
+    color: white;
+}
+
+.nav-btn.secondary:hover {
+    background-color: #636e72;
+}
+
+/* قائمة المحتويات */
+.contents-section {
+    background-color: #f8f9fa;
+    border-radius: 10px;
+    padding: 25px;
+    margin-top: 30px;
+}
+
+.contents-section h3 {
+    color: #2c3e50;
+    margin-bottom: 20px;
+    text-align: center;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+}
+
+.contents-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+    gap: 15px;
+}
+
+.content-item {
+    background-color: white;
+    border-radius: 8px;
+    padding: 15px;
+    text-align: center;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    border: 2px solid transparent;
+    box-shadow: 0 3px 8px rgba(0, 0, 0, 0.1);
+}
+
+.content-item:hover {
+    transform: translateY(-5px);
+    border-color: #3498db;
+    box-shadow: 0 5px 15px rgba(52, 152, 219, 0.2);
+}
+
+.content-item.active {
+    background-color: #3498db;
+    color: white;
+    border-color: #2980b9;
+}
+
+/* التذييل */
+footer {
+    text-align: center;
+    padding: 20px;
+    margin-top: 30px;
+    border-top: 1px solid #eaeaea;
+    color: #7f8c8d;
+    font-size: 0.9rem;
+}
+
+.disclaimer {
+    font-size: 0.8rem;
+    margin-top: 5px;
+    color: #95a5a6;
+}
+
+/* نافذة التكبير */
+.modal {
+    display: none;
+    position: fixed;
+    z-index: 1000;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.9);
+    justify-content: center;
+    align-items: center;
+}
+
+.modal-content {
+    max-width: 90%;
+    max-height: 90%;
+    position: relative;
+}
+
+#zoomedImage {
+    width: 100%;
+    height: auto;
+    border-radius: 5px;
+}
+
+.close-modal {
+    position: absolute;
+    top: -40px;
+    left: 10px;
+    color: white;
+    font-size: 40px;
+    cursor: pointer;
+}
+
+/* تأثيرات */
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* التجاوب مع الأجهزة المحمولة */
+@media (max-width: 768px) {
+    .quiz-area {
+        flex-direction: column;
+    }
+    
+    .container {
+        padding: 15px;
+    }
+    
+    header h1 {
+        font-size: 1.8rem;
+    }
+    
+    .navigation {
+        flex-direction: column;
+        align-items: center;
+    }
+    
+    .nav-btn {
+        width: 100%;
+        max-width: 300px;
+        justify-content: center;
+    }
+    
+    .contents-grid {
+        grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+    }
+}
+
+@media (max-width: 480px) {
+    header h1 {
+        font-size: 1.5rem;
+    }
+    
+    .question-card h3 {
+        font-size: 1rem;
+    }
+    
+    .contents-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+
